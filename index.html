@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-book Exclusivo</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Arial', sans-serif; background-color:#121212; color:#f0f0f0; }
+        header { background: linear-gradient(90deg,#1f1f1f,#2c2c2c); padding:40px 20px; text-align:center; }
+        header h1 { font-size:3em; color:#ff6f61; }
+        header p { font-size:1.2em; margin-top:10px; color:#ccc; }
+        .container { max-width:900px; margin:40px auto; padding:20px; background-color:#1e1e1e; border-radius:15px; box-shadow:0 0 20px rgba(0,0,0,0.5); }
+        .produto img { width:100%; border-radius:10px; margin-bottom:20px; }
+        .produto h2 { font-size:2em; color:#ff6f61; margin-bottom:10px; }
+        .produto p { font-size:1.1em; line-height:1.6; color:#ddd; }
+        .botao-compra { display:inline-block; margin-top:20px; padding:15px 40px; background-color:#ff6f61; color:#fff; text-decoration:none; border-radius:50px; font-size:1.2em; transition:all 0.3s ease; }
+        .botao-compra:hover { background-color:#ff4c3b; transform:scale(1.05); }
+        .depoimentos { margin-top:50px; }
+        .depoimentos h3 { color:#ff6f61; margin-bottom:20px; text-align:center; }
+        .depoimento { background-color:#2c2c2c; padding:20px; margin-bottom:15px; border-radius:10px; font-style:italic; position:relative; }
+        .depoimento::before { content:"“"; font-size:3em; color:#ff6f61; position:absolute; top:-10px; left:10px; }
+        .depoimento::after { content:"”"; font-size:3em; color:#ff6f61; position:absolute; bottom:-10px; right:10px; }
+        .contato { margin-top:50px; background-color:#2a2a2a; padding:30px; border-radius:15px; }
+        .contato h3 { text-align:center; color:#ff6f61; margin-bottom:20px; }
+        .contato form { display:flex; flex-direction:column; }
+        .contato input, .contato textarea { padding:15px; margin-bottom:15px; border-radius:10px; border:none; background-color:#1e1e1e; color:#f0f0f0; font-size:1em; }
+        .contato input::placeholder, .contato textarea::placeholder { color:#aaa; }
+        .contato button { padding:15px; background-color:#ff6f61; color:white; font-size:1.1em; border:none; border-radius:50px; cursor:pointer; transition:all 0.3s ease; }
+        .contato button:hover { background-color:#ff4c3b; transform:scale(1.05); }
+        .sobre-produto {
+    margin: 50px 0;
+    background-color: #1f1f1f;
+    padding: 30px;
+    border-radius: 15px;
+}
+.sobre-produto h3 {
+    color: #ff6f61;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 2em;
+}
+.sobre-produto p {
+    color: #ddd;
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.sobre-produto ul {
+    list-style: none;
+    padding-left: 0;
+}
+.sobre-produto ul li {
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+    font-size: 1em;
+    color: #ccc;
+}
+.sobre-produto ul li::before {
+    content: "•";
+    color: #ff6f61;
+    position: absolute;
+    left: 0;
+}
+.produto {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza horizontalmente todos os elementos da div */
+    text-align: center;  /* Centraliza textos, caso queira */
+}
+
+   </style>
+
+
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init("SEU_USER_ID"); // Substitua pelo seu User ID do EmailJS
+        })();
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>E-book Exclusivo</h1>
+    <p>Descubra segredos que vão transformar sua vida</p>
+</header>
+
+<div class="container">
+    <div class="produto">
+        <img src="ebook.jpg" alt="Capa do E-book">
+        <h2>Domine o Seu Futuro</h2>
+        <p>Este e-book revela estratégias práticas para você alcançar resultados extraordinários em sua vida pessoal e profissional. Com dicas testadas e um método passo a passo, você terá o guia definitivo para transformar conhecimento em ação.</p>
+        <a href="#" class="botao-compra" id="comprarBtn">Comprar Agora</a>
+    </div>
+
+<!-- Seção sobre o produto -->
+<div class="sobre-produto">
+    <h3>Sobre o Produto</h3>
+    <p>Nosso e-book <strong>"Domine o Seu Futuro"</strong> foi criado para quem deseja alcançar resultados concretos em sua vida pessoal e profissional. Ele reúne estratégias práticas, técnicas comprovadas e dicas de especialistas.</p>
+    <ul>
+        <li>Aprenda métodos eficazes para organizar seu tempo e metas;</li>
+        <li>Descubra técnicas de produtividade aplicáveis no dia a dia;</li>
+        <li>Entenda como transformar conhecimento em resultados reais;</li>
+        <li>Inclui exercícios práticos para você aplicar imediatamente;</li>
+        <li>Conteúdo 100% digital e acessível em qualquer dispositivo.</li>
+    </ul>
+</div>
+
+    <div class="depoimentos">
+        <h3>O que nossos leitores dizem</h3>
+        <div class="depoimento">"Um conteúdo incrível! Já estou aplicando as dicas e vendo resultados reais." - Ana</div>
+        <div class="depoimento">"Nunca tinha encontrado um e-book tão completo e direto ao ponto." - Lucas</div>
+        <div class="depoimento">"Vale cada centavo! Recomendo para todos que querem evoluir." - Mariana</div>
+    </div>
+
+<script>
+    // Botão de compra
+    const btn = document.getElementById('comprarBtn');
+    btn.addEventListener('click', function() {
+        alert("Você será redirecionado para a página de pagamento!");
+        window.location.href = "https://pay.hotmart.com/B100378421I";
+    });
+
+
+</script>
+
+</body>
+</html>
